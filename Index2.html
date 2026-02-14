@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(-45deg,#ff4e88,#ff8fab,#ffc2d1,#ff4e88);
+background-size:400% 400%;
+animation:bg 10s ease infinite;
+font-family:'Poppins',sans-serif;
+overflow:hidden;
+color:white;
+}
+@keyframes bg{
+0%{background-position:0% 50%}
+50%{background-position:100% 50%}
+100%{background-position:0% 50%}
+}
+
+.card{
+background:rgba(0,0,0,0.35);
+backdrop-filter:blur(15px);
+padding:40px;
+border-radius:20px;
+text-align:center;
+width:320px;
+animation:fade 1.5s ease forwards;
+}
+
+@keyframes fade{
+from{opacity:0;transform:translateY(30px)}
+to{opacity:1;transform:translateY(0)}
+}
+
+h1{
+font-family:'Great Vibes',cursive;
+font-size:42px;
+margin-bottom:15px;
+}
+
+input{
+width:100%;
+padding:12px;
+border-radius:25px;
+border:none;
+margin-top:15px;
+text-align:center;
+font-size:15px;
+}
+
+button{
+margin-top:15px;
+padding:10px 25px;
+border:none;
+border-radius:25px;
+background:white;
+color:#ff4e88;
+font-weight:bold;
+cursor:pointer;
+transition:.3s;
+}
+
+button:hover{
+transform:scale(1.1);
+}
+
+#question{
+margin-top:20px;
+font-size:18px;
+min-height:60px;
+}
+
+.heart{
+position:fixed;
+font-size:20px;
+animation:float 6s linear infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(100vh) scale(0.5);opacity:0}
+10%{opacity:1}
+100%{transform:translateY(-10vh) scale(1.2);opacity:0}
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+<h1>Hey You ❤️</h1>
+
+<input id="name" placeholder="Your Name">
+<button onclick="start()">Continue</button>
+
+<div id="question"></div>
+<div id="choices"></div>
+</div>
+
+<script>
+
+function typeText(el,text,speed=40){
+el.innerHTML="";
+let i=0;
+function t(){
+if(i<text.length){
+el.innerHTML+=text.charAt(i);
+i++;
+setTimeout(t,speed);
+}
+}
+t();
+}
+
+function start(){
+const name=document.getElementById("name").value.trim();
+if(!name) return;
+
+const q=document.getElementById("question");
+const c=document.getElementById("choices");
+
+typeText(q,"So "+name+"... there's something I need to tell you.");
+
+setTimeout(()=>{
+typeText(q,"Every moment with you feels like a fairytale, and I never want it to end.");
+
+setTimeout(()=>{
+typeText(q,"Will you write the rest of our story with me? ❤️");
+
+c.innerHTML=`
+<button onclick="yes()">Yes 💖</button>
+<button id="no">No 🙈</button>
+`;
+
+const no=document.getElementById("no");
+
+function moveNo(){
+const x=Math.random()*(window.innerWidth-120);
+const y=Math.random()*(window.innerHeight-60);
+no.style.position="fixed";
+no.style.left=x+"px";
+no.style.top=y+"px";
+}
+
+no.addEventListener("mouseenter",moveNo);
+no.addEventListener("click",moveNo);
+
+},3500);
+
+},2500);
+}
+
+function yes(){
+const q=document.getElementById("question");
+const c=document.getElementById("choices");
+
+c.innerHTML="";
+typeText(q,"You just made my heart the happiest ❤️✨",40);
+spawnHearts();
+}
+
+function spawnHearts(){
+setInterval(()=>{
+const h=document.createElement("div");
+h.className="heart";
+h.innerHTML="❤️";
+h.style.left=Math.random()*100+"vw";
+h.style.fontSize=(Math.random()*20+15)+"px";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),6000);
+},300);
+}
+
+</script>
+
+</body>
+</html>
